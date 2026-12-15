@@ -23,6 +23,8 @@ const (
 
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
+// AI Gemini prompt: ChunkCount(n int) int: It should return ceil(sqrt(n)), but never less than 4.
+// link given at the top
 func ChunkCount(n int) int {
 	if n <= 0 {
 		return 4
@@ -36,6 +38,7 @@ func ChunkCount(n int) int {
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
+// AI Gemini prompt: SplitChunks(nums []int, k int) [][]int: Split a slice into exactly k chunks
 func SplitChunks(nums []int, k int) [][]int {
 	chunks := make([][]int, k)
 	n := len(nums)
