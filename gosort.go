@@ -1,11 +1,16 @@
 // Giyosiddin Kutbiddinov 251ADB137
-// Resources used: <Gemini, link:https://share.gemini.google/DdhnUvWS3I1n; details in comments where you used them>
+// Resources used: <Gemini, link:https://share.gemini.google/DdhnUvWS3I1n; https://share.gemini.google/j9Th2tisE6rp details in comments where you used them>
 
 package main
+
 import (
+	"fmt"
 	"math"
+	"strconv"
+	"strings"
 	"sync"
 )
+
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "Giyosiddin"
@@ -125,9 +130,26 @@ func ConcurrentSort(nums []int) []int {
 	return MergeAll(chunks)
 }
 
+// AI Gemini: asked for step-by-step implementation of ParseNumbers.
+//
+//	Used strings.Split, strings.TrimSpace, and strconv.Atoi with 1-based line tracking.
+//
 // ParseNumbers reads one integer per line from text. Blank lines are
-// skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	lines := strings.Split(text, "\n")
+	var nums []int
+
+	for i, rawLine := range lines {
+		line := strings.TrimSpace(rawLine)
+		if line == "" {
+			continue
+		}
+		val, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+		}
+		nums = append(nums, val)
+	}
+
+	return nums, nil
 }
